@@ -1,0 +1,29 @@
+{
+  "backbone": "dinov2_small",
+  "image_threshold": 0.22554337561130516,
+  "false_positives": 2,
+  "false_negatives": 17,
+  "false_negatives_by_defect": {
+    "cut_lead": 9,
+    "bent_lead": 6,
+    "misplaced": 2
+  },
+  "normal_score_max": 0.267558,
+  "defect_score_min": 0.159608,
+  "mean_mask_area_pct_missed": 5.976417647058824,
+  "mean_mask_area_pct_detected": 16.421177782608694,
+  "worst_localization": [
+    {
+      "defect_type": "cut_lead",
+      "pixel_auroc": 0.6389,
+      "pixel_f1": 0.1288,
+      "mean_iou": 0.0719
+    },
+    {
+      "defect_type": "misplaced",
+      "pixel_auroc": 0.742,
+      "pixel_f1": 0.6383,
+      "mean_iou": 0.4733
+    }
+  ]
+}

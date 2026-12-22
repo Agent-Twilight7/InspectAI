@@ -1,0 +1,5 @@
+defect_type,n_images,detected,image_recall,image_auroc_vs_good,mean_score,mean_mask_area_pct,pixel_auroc,pixel_recall,pixel_precision,pixel_f1,mean_iou
+bent_lead,10,4,0.4000,0.9250,0.2149,1.5965,0.8391,0.6094,0.1354,0.2216,0.1284
+cut_lead,10,1,0.1000,0.7733,0.1844,1.6373,0.6389,0.1803,0.1002,0.1288,0.0719
+damaged_case,10,10,1.0000,0.9967,0.3365,2.8487,0.9757,0.9318,0.3030,0.4573,0.3055
+misplaced,10,8,0.8000,0.9817,0.3007,41.8462,0.7420,0.7245,0.5705,0.6383,0.4733

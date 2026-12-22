@@ -1,0 +1,6 @@
+{
+  "memory_bank_images": 170,
+  "validation_images": 43,
+  "test_images": 100,
+  "split_file": "artifacts/splits/transistor.json"
+}
