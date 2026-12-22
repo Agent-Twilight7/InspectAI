@@ -48,13 +48,17 @@ def main() -> None:
     figures_root = resolve_path(cfg["evaluation"]["figures_dir"]) / category
     map_size = cfg["evaluation"]["map_size"]
 
+    # Inference (and its timing) for every backbone first; plotting afterwards.
+    backbones = args.backbone or BACKBONES
     results = {}
-    for backbone in args.backbone or BACKBONES:
+    for backbone in backbones:
+        detector = load_detector(resolve_path(cfg["models"][backbone]["artifact_dir"]), cfg["runtime"]["device"])
+        results[backbone] = evaluate_detector(detector, split["test"], map_size)
+        del detector
+
+    for backbone, result in results.items():
         artifact_dir = resolve_path(cfg["models"][backbone]["artifact_dir"])
-        detector = load_detector(artifact_dir, cfg["runtime"]["device"])
-        result = evaluate_detector(detector, split["test"], map_size)
         save_result(result, results_root / backbone, figures_root / backbone, artifact_dir)
-        results[backbone] = result
         if not args.skip_error_analysis:
             summary = run_error_analysis(results_root / backbone, artifact_dir, figures_root / backbone,
                                          cfg["evaluation"]["num_examples"])

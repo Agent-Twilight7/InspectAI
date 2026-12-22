@@ -1,0 +1,57 @@
+{
+  "category": "transistor",
+  "backbone": "dinov2_small",
+  "model_config": {
+    "hf_name": "facebook/dinov2-small",
+    "artifact_dir": "artifacts/vit"
+  },
+  "preprocessing": {
+    "image_size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "anomaly": {
+    "top_k_percent": 1.0,
+    "gaussian_sigma": 4.0
+  },
+  "threshold": {
+    "image_percentile": 99.0,
+    "pixel_percentile": 99.0,
+    "sensitivity_percentiles": [
+      95.0,
+      97.5,
+      99.0
+    ]
+  },
+  "grid_size": [
+    16,
+    16
+  ],
+  "split_file": "artifacts\\splits\\transistor.json",
+  "memory_bank_images": 170,
+  "feature_extraction_s": 1.016,
+  "device": "cuda",
+  "sampling": {
+    "max_patches": 5000,
+    "seed": 42,
+    "available_patches": 43520,
+    "num_patches": 5000,
+    "num_images": 170,
+    "num_source_images": 170,
+    "patches_per_image_min": 29,
+    "patches_per_image_max": 30
+  },
+  "feature_dim": 384,
+  "index_fit_s": 0.018,
+  "peak_gpu_memory_mb_build": 194.5,
+  "num_patches": 5000,
+  "size_bytes": 7680000
+}

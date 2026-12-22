@@ -1,0 +1,76 @@
+{
+  "backbone": "resnet18",
+  "category": "transistor",
+  "device": "cuda:0",
+  "num_test_images": 100,
+  "num_normal": 60,
+  "num_anomalous": 40,
+  "num_validation_images": 43,
+  "image_threshold_percentile": 99.0,
+  "pixel_threshold_percentile": 99.0,
+  "map_size": 256,
+  "image": {
+    "auroc": 0.9170833333333333,
+    "threshold": 0.3188184171915054,
+    "precision": 1.0,
+    "recall": 0.525,
+    "f1": 0.6885245901639344,
+    "fpr": 0.0,
+    "fnr": 0.475,
+    "accuracy": 0.81,
+    "tp": 21,
+    "fp": 0,
+    "tn": 60,
+    "fn": 19,
+    "confusion_matrix": [
+      [
+        60,
+        0
+      ],
+      [
+        19,
+        21
+      ]
+    ]
+  },
+  "pixel": {
+    "auroc": 0.7663192440633156,
+    "threshold": 0.2073030929267406,
+    "precision": 0.511399898861318,
+    "recall": 0.37347065471737156,
+    "f1": 0.4316854126916078,
+    "fpr": 0.017962831927904422,
+    "fnr": 0.6265293452826284,
+    "accuracy": 0.9528694152832031,
+    "tp": 117309,
+    "fp": 112079,
+    "tn": 6127416,
+    "fn": 196796
+  },
+  "latency_ms": {
+    "total_mean": 131.2763789996825,
+    "preprocess_mean": 39.9270559998331,
+    "feature_extraction_mean": 5.954056000264245,
+    "nn_search_mean": 84.88737899977423,
+    "postprocess_mean": 0.46283999989100266,
+    "total_median": 130.46720000056666,
+    "total_p95": 136.64018499766826
+  },
+  "peak_gpu_memory_mb_inference": 17.4,
+  "memory_bank": {
+    "num_patches": 10000,
+    "feature_dim": 128,
+    "size_mb": 4.88,
+    "grid_size": [
+      28,
+      28
+    ],
+    "input_size": 224,
+    "num_source_images": 170,
+    "build_feature_extraction_s": 0.855
+  },
+  "display_range": [
+    0.07004975900053978,
+    0.3445564268529414
+  ]
+}

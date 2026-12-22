@@ -1,0 +1,43 @@
+seed: 42
+runtime:
+  device: auto
+  batch_size: 16
+data:
+  root: data/mvtec_ad
+  category: transistor
+  val_fraction: 0.2
+  split_dir: artifacts/splits
+preprocessing:
+  image_size: 224
+  mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  std:
+  - 0.229
+  - 0.224
+  - 0.225
+models:
+  resnet18:
+    layer: layer2
+    artifact_dir: artifacts/cnn
+  dinov2_small:
+    hf_name: facebook/dinov2-small
+    artifact_dir: artifacts/vit
+memory_bank:
+  max_patches: 1000000000
+anomaly:
+  top_k_percent: 1.0
+  gaussian_sigma: 4.0
+threshold:
+  image_percentile: 99.0
+  pixel_percentile: 99.0
+  sensitivity_percentiles:
+  - 95.0
+  - 97.5
+  - 99.0
+evaluation:
+  map_size: 256
+  results_dir: reports/results
+  figures_dir: reports/figures
+  num_examples: 6

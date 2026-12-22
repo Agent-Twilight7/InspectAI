@@ -1,0 +1,4 @@
+percentile,image_threshold,image_precision,image_recall,image_f1,image_fpr,image_fnr,pixel_threshold,pixel_precision,pixel_recall,pixel_f1
+p95,0.3281,0.8125,0.6500,0.7222,0.1000,0.3500,0.1935,0.3021,0.4687,0.3674
+p97.5,0.3347,0.8571,0.6000,0.7059,0.0667,0.4000,0.2116,0.4037,0.4090,0.4063
+p99,0.3407,0.9565,0.5500,0.6984,0.0167,0.4500,0.2326,0.5413,0.3381,0.4162

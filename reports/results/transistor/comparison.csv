@@ -13,9 +13,9 @@ Pixel recall,0.3735,0.7144
 Pixel F1,0.4317,0.5360
 Image threshold,0.3188,0.2255
 Pixel threshold,0.2073,0.1057
-Latency mean (ms),140.2,131.1
-Feature extraction (ms),2.9063,41.8
-NN search (ms),95.5,48.9
+Latency mean (ms),139.7,142.4
+Feature extraction (ms),2.9414,42.0
+NN search (ms),95.6,58.9
 Peak GPU memory (MB),9.3000,99.1
 Memory bank patches,10000,10000
 Memory bank size (MB),4.8800,14.7

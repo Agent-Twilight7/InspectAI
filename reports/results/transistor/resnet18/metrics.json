@@ -48,13 +48,13 @@
     "fn": 196796
   },
   "latency_ms": {
-    "total_mean": 140.1686419998805,
-    "preprocess_mean": 41.24934899988148,
-    "feature_extraction_mean": 2.9062560000966187,
-    "nn_search_mean": 95.49985799989372,
-    "postprocess_mean": 0.4680890000236104,
-    "total_median": 141.19745000061812,
-    "total_p95": 152.84699499825365
+    "total_mean": 139.74703000014415,
+    "preprocess_mean": 40.66347300009511,
+    "feature_extraction_mean": 2.9413549998571398,
+    "nn_search_mean": 95.62075100013317,
+    "postprocess_mean": 0.4729310002949205,
+    "total_median": 139.82970000142814,
+    "total_p95": 153.14700999933848
   },
   "peak_gpu_memory_mb_inference": 9.3,
   "memory_bank": {

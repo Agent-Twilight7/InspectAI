@@ -1,0 +1,57 @@
+{
+  "category": "transistor",
+  "backbone": "resnet18",
+  "model_config": {
+    "layer": "layer2",
+    "artifact_dir": "artifacts/cnn"
+  },
+  "preprocessing": {
+    "image_size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "anomaly": {
+    "top_k_percent": 1.0,
+    "gaussian_sigma": 4.0
+  },
+  "threshold": {
+    "image_percentile": 99.0,
+    "pixel_percentile": 99.0,
+    "sensitivity_percentiles": [
+      95.0,
+      97.5,
+      99.0
+    ]
+  },
+  "grid_size": [
+    28,
+    28
+  ],
+  "split_file": "artifacts\\splits\\transistor.json",
+  "memory_bank_images": 170,
+  "feature_extraction_s": 0.845,
+  "device": "cuda",
+  "sampling": {
+    "max_patches": 10000,
+    "seed": 42,
+    "available_patches": 133280,
+    "num_patches": 10000,
+    "num_images": 170,
+    "num_source_images": 170,
+    "patches_per_image_min": 58,
+    "patches_per_image_max": 59
+  },
+  "feature_dim": 128,
+  "index_fit_s": 0.015,
+  "peak_gpu_memory_mb_build": 210.2,
+  "num_patches": 10000,
+  "size_bytes": 5120000
+}
