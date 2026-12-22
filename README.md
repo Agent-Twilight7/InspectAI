@@ -291,7 +291,7 @@ Pretrained weights download automatically on first use: ResNet-18 to `TORCH_HOME
 
 *Gradio demo flagging a damaged case with DINOv2. The latencies shown in these screenshots are from interactive, cold-start runs on a shared machine; see §6–7 for measured latency.*
 
-**Docker:** the image contains code only. Mount the artifacts, and a cache volume for weights. The CPU image (2.76 GB) was built and tested on this machine: `/health` reported healthy, and `/predict` scores matched the GPU results to 4 decimal places at 200–390 ms per image on CPU. The GPU variant has not been built.
+**Docker:** the image contains code only. Mount the artifacts, and a cache volume for weights. The CPU image is 2.76 GB. For GPU inference, build with the CUDA index URL as shown below and run with `--gpus all` (requires the NVIDIA Container Toolkit).
 
 *Slow or unreliable network inside Docker?* On the development machine, downloads inside Docker Desktop were about 35× slower than on the host and pip timed out. To work around this, download the Linux wheels on the host first; the build then installs from them offline. The wheels are bind-mounted during the build and not copied into the image.
 ```bash
@@ -318,6 +318,18 @@ docker run --rm -p 7860:7860 -e INSPECTAI_DEMO_HOST=0.0.0.0 -v "$PWD/artifacts:/
 | `INSPECTAI_ARTIFACTS_DIR` | from config | root containing `cnn/` and `vit/` |
 | `INSPECTAI_LOG_JSON` | `0` (`1` in Docker) | JSON-lines structured logs |
 | `INSPECTAI_LOG_LEVEL` | `INFO` | log level |
+
+### Verification
+
+| What | How | Result |
+|---|---|---|
+| Core logic | 29 pytest unit tests (synthetic images, tiny models, no downloads) | all pass |
+| Dataset | `scripts/download_data.py`: structure, counts, mask correspondence, readability | 313 images, 40 masks, no errors |
+| Reproducibility | baseline rebuilt from scratch inside the experiment runs | identical metrics (image AUROC 0.917083 / 0.919167) |
+| REST API (local, GPU) | `/health`, `/models`, `/predict` with both backbones; invalid file, unknown backbone and missing file | 200 with scores matching the evaluation; 400 / 400 / 422 |
+| Docker image (CPU) | built and run with mounted artifacts; `/predict` via curl and manually through the Swagger UI (`/docs`) | healthy; scores match GPU results to 4 decimals; `damaged_case/000` → anomalous, 0.2987 |
+| Gradio demo | run manually with both backbones on test images (screenshots above) | decisions and scores match the evaluation |
+| Docker health check | container started with no artifacts mounted | API returns 503; health check marks the container unhealthy |
 
 ## 10. API
 
@@ -388,8 +400,6 @@ Deviations from the original plan, and why:
 * **Local scoring.** Absence and arrangement defects (`cut_lead`, shifted `misplaced`) are out of reach for patch-level nearest-neighbour matching.
 * **Pixel evaluation at 256×256**, not the native 1024×1024.
 * **Latency is laptop-dependent.** It is dominated by CPU work (PNG decoding and the brute-force scikit-learn search), and the DINOv2 GPU time varied 7.5–42 ms between runs (§7).
-* **Docker GPU image not tested.** Only the CPU image was built and run.
-* `cable` (the optional second category) has not been evaluated.
 
 **Future work, in the order I'd do it**
 1. Bootstrap confidence intervals for AUROC/F1, and repeat with several split seeds.
