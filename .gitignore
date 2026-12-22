@@ -24,3 +24,6 @@ Thumbs.db
 # Gradio
 .gradio/
 flagged/
+
+# Pre-downloaded Docker wheels (scripts/prefetch_docker_wheels.py)
+docker/wheels/*.whl

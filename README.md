@@ -281,7 +281,14 @@ Pretrained weights download automatically on first use: ResNet-18 to `TORCH_HOME
 
 **Demo:** `python app.py` and open http://127.0.0.1:7860. Upload an image (or click an MVTec example), pick a backbone, and see the original, heatmap, overlay, score, decision and latency.
 
-**Docker:** the image contains code only. Mount the artifacts, and a cache volume for weights.
+**Docker:** the image contains code only. Mount the artifacts, and a cache volume for weights. The CPU image (2.76 GB) was built and tested on this machine: `/health` reported healthy, and `/predict` scores matched the GPU results to 4 decimal places at 200–390 ms per image on CPU. The GPU variant has not been built.
+
+*Slow or unreliable network inside Docker?* On the development machine, downloads inside Docker Desktop were about 35× slower than on the host and pip timed out. To work around this, download the Linux wheels on the host first; the build then installs from them offline. The wheels are bind-mounted during the build and not copied into the image.
+```bash
+python scripts/prefetch_docker_wheels.py      # fills docker/wheels/ (~440 MB, CPU torch)
+docker build -t inspectai .                   # installs offline when docker/wheels/ has wheels
+```
+To reuse weights already downloaded on the host instead of fetching them in the container, add `-v ~/.cache/torch:/cache/torch:ro -v ~/.cache/huggingface:/cache/huggingface -e HF_HUB_OFFLINE=1` to `docker run`.
 
 ```bash
 docker build -t inspectai .                                         # CPU
@@ -371,7 +378,7 @@ Deviations from the original plan, and why:
 * **Local scoring.** Absence and arrangement defects (`cut_lead`, shifted `misplaced`) are out of reach for patch-level nearest-neighbour matching.
 * **Pixel evaluation at 256×256**, not the native 1024×1024.
 * **Latency is laptop-dependent.** It is dominated by CPU work (PNG decoding and the brute-force scikit-learn search), and the DINOv2 GPU time varied 7.5–42 ms between runs (§7).
-* **Docker image not built in this environment.** Docker Desktop was not running. The Dockerfile follows the documented setup but has not been build-tested here.
+* **Docker GPU image not tested.** Only the CPU image was built and run.
 * `cable` (the optional second category) has not been evaluated.
 
 **Future work, in the order I'd do it**
