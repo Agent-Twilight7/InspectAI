@@ -235,6 +235,12 @@ The mask marks where the lead *should* be. After the cut, that region is plain c
 
 ![missing transistor](reports/figures/transistor/resnet18/false_negatives/00_misplaced_003.png)
 
+The same image in the demo: ResNet-18 calls the empty board **normal** (0.220 vs threshold 0.319), while DINOv2 calls it **anomalous** (0.365 vs 0.226).
+
+| ResNet-18: NORMAL (missed) | DINOv2: ANOMALOUS (detected) |
+|---|---|
+| <img src="reports/figures/demo/gradio_misplaced_resnet.png" width="420"> | <img src="reports/figures/demo/gradio_misplaced_dinov2.png" width="420"> |
+
 **3. Correctly localized but below the threshold.** Several misses have the hottest region on the defect but an image score just under the threshold. Examples: DINOv2 on `bent_lead/000` scores 0.205 against a threshold of 0.226, and ResNet on `misplaced/006` scores 0.3186 against 0.3188. The threshold is effectively the maximum of 43 normal validation scores. In the highest-scoring normal images, the top patches sit at the **image border and corners**, where the board's hole pattern is cut off at varying positions. Those configurations are rare and only partly covered by a 10k-patch bank. DINOv2's two false positives (`good/002`, `good/022`) are this effect. At p95 the same detectors recover recall: ResNet F1 0.833, DINOv2 F1 0.773.
 
 ![border false positive](reports/figures/transistor/dinov2_small/false_positives/00_good_022.png)
@@ -280,6 +286,10 @@ pytest                                 # unit tests (synthetic data, no download
 Pretrained weights download automatically on first use: ResNet-18 to `TORCH_HOME`, DINOv2 to `HF_HOME`. To evaluate another category, set `data.category` in the config (for example `cable`) and use separate `artifact_dir`s.
 
 **Demo:** `python app.py` and open http://127.0.0.1:7860. Upload an image (or click an MVTec example), pick a backbone, and see the original, heatmap, overlay, score, decision and latency.
+
+![Gradio demo](reports/figures/demo/gradio_demo.png)
+
+*Gradio demo flagging a damaged case with DINOv2. The latencies shown in these screenshots are from interactive, cold-start runs on a shared machine; see §6–7 for measured latency.*
 
 **Docker:** the image contains code only. Mount the artifacts, and a cache volume for weights. The CPU image (2.76 GB) was built and tested on this machine: `/health` reported healthy, and `/predict` scores matched the GPU results to 4 decimal places at 200–390 ms per image on CPU. The GPU variant has not been built.
 
