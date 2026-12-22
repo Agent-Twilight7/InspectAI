@@ -1,0 +1,26 @@
+# Environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Dataset (CC BY-NC-SA 4.0, never redistributed with the code)
+data/*
+!data/README.md
+
+# Generated model artifacts (memory banks, NN indices, cached maps)
+artifacts/*
+!artifacts/splits/
+artifacts/splits/*
+!artifacts/splits/*.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Gradio
+.gradio/
+flagged/

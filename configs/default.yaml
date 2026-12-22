@@ -1,0 +1,49 @@
+# InspectAI default configuration.
+# Relative paths are resolved against the project root.
+# Every experiment stores a copy of the effective config next to its results.
+
+seed: 42
+
+runtime:
+  device: auto            # auto | cpu | cuda | cuda:0
+  batch_size: 16          # feature-extraction batch size when building memory banks
+
+data:
+  root: data/mvtec_ad
+  category: transistor
+  val_fraction: 0.2       # share of train/good held out for threshold calibration
+  split_dir: artifacts/splits
+
+# One explicit preprocessing pipeline shared by BOTH backbones:
+# RGB -> resize to image_size x image_size (bilinear, no crop) -> [0,1] -> ImageNet mean/std.
+# The Hugging Face DINOv2 image processor (resize 256 + center crop) is NOT used.
+preprocessing:
+  image_size: 224
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+models:
+  resnet18:
+    layer: layer2           # 224 input -> 28x28x128 grid
+    artifact_dir: artifacts/cnn
+  dinov2_small:
+    hf_name: facebook/dinov2-small
+    artifact_dir: artifacts/vit   # 224 input, patch 14 -> 16x16x384 grid
+
+memory_bank:
+  max_patches: 10000      # deterministic, spread evenly across memory-bank images
+
+anomaly:
+  top_k_percent: 1.0      # image score = mean of the top-k% patch distances
+  gaussian_sigma: 4.0     # smoothing sigma in pixels on a 256-px map; scaled for other sizes
+
+threshold:
+  image_percentile: 99.0  # headline threshold: percentile of normal validation image scores
+  pixel_percentile: 99.0  # separate threshold: percentile of normal validation pixel scores
+  sensitivity_percentiles: [95.0, 97.5, 99.0]
+
+evaluation:
+  map_size: 256           # anomaly maps and GT masks are compared at 256x256
+  results_dir: reports/results
+  figures_dir: reports/figures
+  num_examples: 6         # figures per failure type in error analysis

@@ -1,0 +1,64 @@
+{
+  "category": "transistor",
+  "num_train_good": 213,
+  "num_test": 100,
+  "test_counts": {
+    "bent_lead": 10,
+    "cut_lead": 10,
+    "damaged_case": 10,
+    "good": 60,
+    "misplaced": 10
+  },
+  "defect_types": [
+    "bent_lead",
+    "cut_lead",
+    "damaged_case",
+    "misplaced"
+  ],
+  "num_masks": 40,
+  "image_size_modes": {
+    "1024x1024 RGB": 313,
+    "1024x1024 L": 40
+  },
+  "errors": [],
+  "split": {
+    "memory_bank": 170,
+    "validation": 43,
+    "test": 100
+  },
+  "mask_area_fraction_by_defect": [
+    {
+      "defect_type": "bent_lead",
+      "count": 10,
+      "min": 0.00224,
+      "median": 0.01028,
+      "mean": 0.016,
+      "max": 0.03647
+    },
+    {
+      "defect_type": "cut_lead",
+      "count": 10,
+      "min": 0.0102,
+      "median": 0.0148,
+      "mean": 0.01639,
+      "max": 0.03581
+    },
+    {
+      "defect_type": "damaged_case",
+      "count": 10,
+      "min": 0.00633,
+      "median": 0.02307,
+      "mean": 0.02848,
+      "max": 0.05351
+    },
+    {
+      "defect_type": "misplaced",
+      "count": 10,
+      "min": 0.37734,
+      "median": 0.40455,
+      "mean": 0.41845,
+      "max": 0.49321
+    }
+  ],
+  "empty_masks": 0
+}

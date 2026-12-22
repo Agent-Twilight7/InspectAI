@@ -1,0 +1,28 @@
+# Core deep learning. For CUDA builds install torch/torchvision from the
+# PyTorch index first, e.g.:
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu126
+# The pins below also resolve to CPU wheels from PyPI.
+torch==2.6.0
+torchvision==0.21.0
+transformers==4.52.4
+
+# Numerics, data and evaluation
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+joblib==1.5.2
+opencv-python-headless==4.12.0.88
+Pillow==11.3.0
+matplotlib==3.10.7
+PyYAML==6.0.3
+
+# Serving and demo
+fastapi==0.118.0
+uvicorn==0.37.0
+python-multipart==0.0.20
+gradio==5.33.0
+
+# Testing
+pytest==8.4.2
+httpx==0.28.1
